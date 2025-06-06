@@ -1,5 +1,10 @@
 # createTypedEvent
 
+[![npm version](https://img.shields.io/npm/v/@misaka17535/create-typed-event.svg)](https://www.npmjs.com/package/@misaka17535/create-typed-event)
+
+[English](https://github.com/Misaka-0x447f/createTypedEvent) | 中文
+
+
 更现代的事件管理器，打通原生 js 和响应式框架的桥梁，同时具备内建 payload 类型机制以减少错误和帮助自动填充。  
 在内部项目中久经考验。
 
