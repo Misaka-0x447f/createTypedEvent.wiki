@@ -1,0 +1,110 @@
+# createTypedEvent
+
+更现代的事件管理器，打通原生 js 和响应式框架的桥梁，同时具备内建 payload 类型机制以减少错误和帮助自动填充。  
+在内部项目中久经考验。
+
+## 对比
+
+- rxjs
+  - 面向对象：需要你创建一个 Observable/Subject 对象。
+  - 包体积很大：rxjs@7.8.2 本身就有 4.29MB，而这个库只有 12.5KB（未来可能会更小）。
+- mitt
+  - 需要你写事件名：`emitter.on('xxx'...`
+  - 不返回取消订阅方法。
+  - 不支持获取当前值。
+- 其他库
+  - 几乎每个我知道的库都需要你在订阅时写事件名，且无法做到自动补全。 
+
+## 用法
+
+传统的 unsubscribe 方法：
+
+```typescript
+import { createTypedEvent } from '@misaka17535/create-typed-event'
+
+type Payload = { ready: boolean }
+const networkStateChange = createTypedEvent<Payload>()
+
+const handler = (payload: Payload) => console.log(payload)
+networkStateChange.sub(handler)
+networkStateChange.dispatch({ready: true})
+networkStateChange.unsub(handler)
+```
+`>>> { ready: true }`
+
+简化的 unsubscribe 方法：
+
+```typescript
+import { createTypedEvent } from '@misaka17535/create-typed-event'
+
+const misakaStateChange = createTypedEvent<{ selfDestructionInProgress: boolean }>()
+const unsub = misakaStateChange.sub((payload) => console.log(payload)) // returns unsub function without defining handler outside
+misakaStateChange.dispatch({selfDestructionInProgress: true})
+unsub()
+```
+`>>> { selfDestructionInProgress: true }`
+
+创建一个“事件总线”:
+
+```typescript
+import { createTypedEvent } from '@misaka17535/create-typed-event'
+
+export const eventBus = {
+    alice: createTypedEvent(),
+    bob: createTypedEvent<{ isE2eEncryption: boolean }>()
+}
+eventBus.bob.dispatch({isE2eEncryption: true})
+```
+
+具备 React hook 支持：
+```typescript
+import { createTypedEventMemorized } from '@misaka17535/create-typed-event/react'
+const marketPriceUpdateEvent = createTypedEventMemorized<number>();
+
+import { useTypedEventValue } from '@misaka17535/create-typed-event/react'
+const [marketPrice, setMarketPrice, marketPriceRef] = useTypedEventValue(marketPriceUpdateEvent);
+```
+
+## API
+
+### `import { createTypedEvent, type TypedEvent } from '@misaka17535/create-typed-event'`
+
+- `type TypedEvent<Payload>`  
+  - `createTypedEvent` 返回的类型。
+
+- `createTypedEvent<Payload>(dispatchLastValueOnSubscribe?: boolean): TypedEvent<Payload>`  
+  创建一个新的事件单元。  
+  - **参数：**
+    - `dispatchLastValueOnSubscribe`  
+      可选，默认为 `false`。  
+      如果 `dispatchLastValueOnSubscribe` 为 `true`，会将最新值分发给新订阅者。
+  - **返回值：**  
+    返回一个包含以下内容的对象：
+    - `sub(callback: (payload: Payload) => void): () => void`  
+      订阅事件，返回一个无需原始回调的取消订阅方法。
+    - `unsub(callback: (payload: Payload) => void): void`  
+      使用原始回调取消订阅事件。
+    - `dispatch(payload: Payload): void`  
+      触发事件，传入指定的 `payload`。
+    - `once(callback: (payload: Payload) => void): () => void`  
+      仅订阅一次事件，返回一个无需原始回调的取消订阅方法。
+    - `get value(): Payload | undefined`  
+      提供当前事件值的 [getter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)。
+
+---
+
+### `import { useTypedEvent, createTypedEventMemorized } from '@misaka17535/create-typed-event/react'`
+
+- `useTypedEvent(event: TypedEvent): HybridState`  
+  将 TypedEvent 作为 React State 使用。  
+  - **返回值：**  
+    返回一个包含以下内容的元组：
+    - `value: Payload | undefined`  
+      当前事件的值。
+    - `setValue: (payload: Payload) => void`  
+      更改事件值的函数。
+    - `ref: React.MutableRefObject<Payload | undefined>`  
+      一个保存当前事件最新值的 `ref`，适用于在 effect 或回调中访问最新状态。
+
+- `createTypedEventMemorized<Payload>(dispatchLastValueOnSubscribe?: boolean)`  
+  在 React 组件内部创建 `TypedEvent`，参数和返回值与 `createTypedEvent` 相同。
