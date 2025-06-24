@@ -5,20 +5,24 @@
 [English](https://github.com/Misaka-0x447f/createTypedEvent) | 中文
 
 
-更现代的事件管理器，打通原生 js 和响应式框架的桥梁，同时具备内建 payload 类型机制以减少错误和帮助自动填充。  
+更现代的简单事件管理器，打通原生 js 和响应式框架的桥梁，同时具备内建 payload 类型机制以减少错误和帮助自动填充。  
 在内部项目中久经考验。
+
+gist 历史：https://gist.github.com/Misaka-0x447f/0c37018ae7bd944cbff54d27b6d4fd9f
 
 ## 对比
 
-- rxjs
-  - 面向对象：需要你创建一个 Observable/Subject 对象。
-  - 包体积很大，且 API 很复杂，听起来就需要一本动物书（O'Reilly）才能讲明白。  
+- redux
+  - 太太太太太复杂了。要简单的创建一个事件，你得写 reducer、store、还要用字符串把事件名再写一遍……
 - mitt
   - 需要你用和 node.js 一样风格的 api，也就是要写事件名：`emitter.on('xxx'...`
   - 不返回取消订阅方法。
   - 不支持获取当前值。
 - valtio
   - 不错的库，但是用了 Proxy，效率可能不够高并且无法代理复杂的对象。
+- rxjs
+  - 面向对象：需要你创建一个 Observable/Subject 对象。你大概不喜欢创建对象，对吧？
+  - 包体积很大，且 API 很复杂，听起来就需要一本动物书（O'Reilly）才能讲明白。
 - 其他库
   - 几乎每个我知道的库都需要你在订阅时写事件名，且无法做到自动补全。 
   - 所以我相信我做出来的这个解决方案有自己独特的价值。
