@@ -4,14 +4,36 @@
 
 中文 | [English](https://github.com/Misaka-0x447f/createTypedEvent)
 
+### 带类型、自动补全、一键解绑。不要求使用 React。
 
-带类型、自动补全、一键解绑。更现代的简单事件管理器，具有内建 react 支持，在内部项目中久经考验。
+更现代的简单事件管理器，具有内建 react 支持，在内部项目中久经考验。
 
 ……而且说真的，飞线有什么不好(
 
 gist 历史：https://gist.github.com/Misaka-0x447f/0c37018ae7bd944cbff54d27b6d4fd9f
 
-## 对比
+## 特性对比
+
+|                  | 带类型 | 简单 | 性能    | 自动补全 | 一键解绑 | 脱离 React | 取回最新值 |
+|--------------------|------------|---------|-------|------|--------|------------|----------|
+| create-typed-event | ✅          | ✅       | ✅     | ✅    | ✅      | ✅          | ✅        |
+| redux              | *️⃣ 1      | ❌       | *️⃣ 5 | ✅    | ✅      | ✅          | ✅        |
+| mitt               | *️⃣ 2      | ✅       | ✅     | ❌    | ❌      | ✅          | ❌        |
+| jotai              | ✅          | *️⃣ 3   | ✅     | ✅    | ✅      | ❌          | *️⃣ 8    |
+| valtio             | ✅          | *️⃣ 4   | *️⃣ 6 | ✅    | ✅      | ✅          | ✅        |
+| rxjs               | ✅          | ❌       | *️⃣ 7 | ✅    | ✅      | ✅          | ✅        |
+
+*1: 通过 reducer 实现  
+*2: 所有 key 必须共享类型  
+*3: 创建分两步，atom 和 store  
+*4: 基于 Proxy，也就是和 vue 3 一样，有的更改无法跟踪。  
+*5: slice 很重  
+*6: v8 引擎对 proxy 优化有限  
+*7: 即使是 rxjs subject 也很重  
+*8: 需使用 default store  
+
+
+## 详细对比
 
 - redux
   - 太太太太太复杂了。要简单的创建一个事件，你得写 reducer、store、还要用字符串把事件名再写一遍……
@@ -21,6 +43,7 @@ gist 历史：https://gist.github.com/Misaka-0x447f/0c37018ae7bd944cbff54d27b6d4
   - 也不支持获取当前值。
 - jotai
   - 要创建一个等价替代，需要创建 atom，再创建 store 来 sub 这个 atom，而且 sub 一次就要创建一个 store。
+  - 不支持在 React 上下文外获取当前值。见 [jotai issue](https://github.com/pmndrs/jotai/discussions/2208)
 - react.js 的 context
   - 响应慢，在高频事件中很不适用。比如左边拖拽右边同步移动的情况，走 react 就会不跟手。
   - 仅限 react 环境，处理不了 vanilla-js 的事件通信需求。
