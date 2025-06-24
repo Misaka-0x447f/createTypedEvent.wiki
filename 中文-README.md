@@ -18,6 +18,8 @@ gist 历史：https://gist.github.com/Misaka-0x447f/0c37018ae7bd944cbff54d27b6d4
   - 需要你用和 node.js 一样风格的 api，也就是要写事件名：`emitter.on('xxx'...`
   - 不返回取消订阅方法。
   - 不支持获取当前值。
+- jotai
+  - 要创建一个一样的事件，需要创建 atom，再创建 store 来 sub 这个 atom，而且 sub 一次就要创建一个 store。
 - valtio
   - 不错的库，但是用了 Proxy，效率可能不够高并且无法代理复杂的对象。
 - rxjs
