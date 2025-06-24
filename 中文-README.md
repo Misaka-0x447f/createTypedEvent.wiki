@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@misaka17535/create-typed-event.svg)](https://www.npmjs.com/package/@misaka17535/create-typed-event)
 
-[English](https://github.com/Misaka-0x447f/createTypedEvent) | 中文
+中文 | [English](https://github.com/Misaka-0x447f/createTypedEvent)
 
 
 带类型、自动补全、一键解绑。更现代的简单事件管理器，具有内建 react 支持，在内部项目中久经考验。
@@ -15,19 +15,23 @@ gist 历史：https://gist.github.com/Misaka-0x447f/0c37018ae7bd944cbff54d27b6d4
 
 - redux
   - 太太太太太复杂了。要简单的创建一个事件，你得写 reducer、store、还要用字符串把事件名再写一遍……
-- mitt
-  - 需要你用和 node.js 一样风格的 api，也就是要写事件名：`emitter.on('xxx'...`
+- mitt / nodejs `EventEmitter`
+  - 需要你用和 node.js 一样风格的 api，也就是要写 key：`emitter.on('xxx'...`。这对自动补全很不友好，而且为什么不把 key 写进 payload 里呢？
   - 不返回取消订阅方法。
-  - 不支持获取当前值。
+  - 也不支持获取当前值。
 - jotai
-  - 要创建一个一样的事件，需要创建 atom，再创建 store 来 sub 这个 atom，而且 sub 一次就要创建一个 store。
+  - 要创建一个等价替代，需要创建 atom，再创建 store 来 sub 这个 atom，而且 sub 一次就要创建一个 store。
+- react.js 的 context
+  - 响应慢，在高频事件中很不适用。比如左边拖拽右边同步移动的情况，走 react 就会不跟手。
+  - 仅限 react 环境，处理不了 vanilla-js 的事件通信需求。
+  - 如果隔着非常远的两个组件需要通信，context 可能会写在根组件上，然后就会把根组件变成圣诞树...
 - valtio
   - 不错的库，但是用了 Proxy，效率可能不够高并且无法代理复杂的对象。
 - rxjs
   - 面向对象：需要你创建一个 Observable/Subject 对象。你大概不喜欢创建对象，对吧？
   - 包体积很大，且 API 很复杂，听起来就需要一本动物书（O'Reilly）才能讲明白。
 - 其他库
-  - 几乎每个我知道的库都需要你在订阅时写事件名，且无法做到自动补全。 
+  - 能同时做到带类型、自动补全、一键解绑的库我还没见到过。
   - 所以我相信我做出来的这个解决方案有自己独特的价值。
 
 ## 用法
