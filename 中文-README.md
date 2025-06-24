@@ -5,8 +5,7 @@
 [English](https://github.com/Misaka-0x447f/createTypedEvent) | 中文
 
 
-更现代的简单事件管理器，打通原生 js 和响应式框架的桥梁，同时具备内建 payload 类型机制以减少错误和帮助自动填充。  
-在内部项目中久经考验。
+带类型、自动补全、一键解绑。更现代的简单事件管理器，在内部项目中久经考验。
 
 gist 历史：https://gist.github.com/Misaka-0x447f/0c37018ae7bd944cbff54d27b6d4fd9f
 
