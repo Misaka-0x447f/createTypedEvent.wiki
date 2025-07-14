@@ -5,11 +5,11 @@
 
 中文 | [English](https://github.com/Misaka-0x447f/createTypedEvent)
 
-### 带类型、自动补全、一键解绑。不要求使用 React。
+### 带类型 / 自动补全 / 一键解绑 / 不要求使用 React
 
-更现代的简单事件管理器，具有内建 react 支持，在内部项目中久经考验。
+更现代的简单事件管理器，具有内建 react 支持。五年时间沉淀出的最佳实践，在内部项目中久经考验。
 
-……而且说真的，飞线有什么不好(
+……而且飞线有什么不好的？
 
 gist 历史：https://gist.github.com/Misaka-0x447f/0c37018ae7bd944cbff54d27b6d4fd9f
 
